@@ -222,6 +222,40 @@
 
     // Rama "eliminar"
 
+    function deleteSelected() {
+
+      if (selectedId === null) {
+        setStatus("Selecciona una tarea antes de eliminar.", "danger");
+        return;
+      }
+
+      const idToDelete = selectedId;
+      const before = tasks.length;
+
+
+      tasks = tasks.filter(t => t.id !== idToDelete);
+
+
+      if (tasks.length === before) {
+        setStatus(
+          "No se encontró la tarea seleccionada para eliminar.",
+          "danger"
+        );
+        selectedId = null;
+        render();
+        return;
+      }
+
+
+      setStatus(`Tarea eliminada (ID ${idToDelete}).`, "ok");
+      selectedId = null;
+      render();
+    }
+
+
+
+
+
     // Rama "editar"
     function editSelected() {
 
